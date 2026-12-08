@@ -282,6 +282,9 @@ p { margin: 0; }
 .doc p, .doc li { color: #dfe2e7; font-size: 18px; margin: 0 0 16px; }
 .doc ul { padding-left: 22px; }
 .doc li { margin: 12px 0; }
+/* the language switch above a legal text (Version française / English version): a full-size line, its whole width tappable */
+.doc p.lang { margin: 0 0 24px; }
+.doc p.lang a { display: inline-block; min-height: 44px; line-height: 44px; font-weight: 600; }
 
 /* ---------------------------------------------------------------- footer */
 footer { border-top: 1px solid var(--line); padding: 48px 20px 64px; text-align: center; color: var(--dim); }
