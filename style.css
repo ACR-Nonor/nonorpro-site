@@ -285,6 +285,8 @@ p { margin: 0; }
 /* the language switch above a legal text (Version française / English version): a full-size line, its whole width tappable */
 .doc p.lang { margin: 0 0 24px; }
 .doc p.lang a { display: inline-block; min-height: 44px; line-height: 44px; font-weight: 600; }
+.doc p.lang .flag { display: inline-block; font-size: 1.4em; vertical-align: -0.12em; margin-right: 10px; }   /* the text's country */
+/* inline-block: the link's underline stops at the flags, and the flags stay part of the tappable link */
 
 /* ---------------------------------------------------------------- footer */
 footer { border-top: 1px solid var(--line); padding: 48px 20px 64px; text-align: center; color: var(--dim); }
