@@ -215,6 +215,32 @@ User-agent: Barkrowler
 User-agent: MegaIndex.ru
 Disallow: /
 
+# AI search: the home page only.
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: DuckAssistBot
+User-agent: Amzn-SearchBot
+User-agent: meta-webindexer
+User-agent: MistralAI-Index
+Disallow: /assets/
+Disallow: /r/
+Disallow: /.well-known/
+Disallow: /404
+Disallow: /health-data
+Disallow: /privacy
+Disallow: /privacy-fr
+Disallow: /support
+Disallow: /terms
+Disallow: /terms-fr
+Content-Usage: train-ai=n
+Content-Signal: search=yes, ai-train=no
+
+# Image search: no screenshots or photos.
+User-agent: Googlebot-Image
+User-agent: msnbot-media
+Disallow: /assets/
+
 User-agent: *
 Allow: /
 Content-Usage: train-ai=n
