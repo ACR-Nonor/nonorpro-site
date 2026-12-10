@@ -230,9 +230,11 @@ Disallow: /404
 Disallow: /health-data
 Disallow: /privacy
 Disallow: /privacy-fr
+Disallow: /privacy-sv
 Disallow: /support
 Disallow: /terms
 Disallow: /terms-fr
+Disallow: /terms-sv
 Content-Usage: train-ai=n
 Content-Signal: search=yes, ai-train=no
 
