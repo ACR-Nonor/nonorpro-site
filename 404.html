@@ -2,11 +2,35 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/">
+<style>
+.shared { display: none; } .r .lost { display: none; } .r .shared { display: block; text-align: center; max-width: 420px; margin: 0 auto; }
+.act { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 18px; border-radius: 28px; padding: 0 24px;
+  background: #fff; color: #000; font-size: 20px; font-weight: 600; text-decoration: none; }
+.act.ghost { background: none; color: var(--ink); border: 1px solid rgba(255, 255, 255, .4); }
+.report { display: inline-flex; align-items: center; min-height: 48px; margin-top: 36px; padding: 0 20px; color: var(--ink); opacity: .8; font-size: 18px; }
+</style>
+<script>
+(function () {
+  var m = /^\/r\/([\w-]*)\/?$/.exec(location.pathname);
+  if (!m) return;
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (!apple) { location.replace("/"); return; }
+  document.documentElement.className += " r";
+  var key = /^#[\w.+=-]+$/.test(location.hash) ? location.hash : "";
+  var report = "Link: https://nonorpro.com/r/" + m[1] + key + "\r\n\r\nWhat is wrong with it, and why:\r\n\r\n\r\nMy name:\r\n\r\n\r\n" +
+    "What I write here is accurate and complete to the best of my knowledge.";
+  addEventListener("DOMContentLoaded", function () {
+    document.getElementById("open").href = "nonorpro://r/" + m[1] + key;
+    document.getElementById("report").href = "mailto:support@nonorpro.com?subject=" + encodeURIComponent("Report something shared with NoNor") + "&body=" + encodeURIComponent(report);
+  });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoNor — Not found</title>
-<meta name="description" content="Page not found.">
-<meta property="og:title" content="NoNor — Not found">
-<meta property="og:description" content="Page not found.">
+<title>NoNor</title>
+<meta name="description" content="Open this link on an iPhone or iPad with NoNor.">
+<meta property="og:title" content="NoNor">
+<meta property="og:description" content="Open this link on an iPhone or iPad with NoNor.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon-32.png?v=f9df2a14" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=30be735e">
@@ -29,7 +53,7 @@
     <a href="support.html">Support</a>
   </nav>
 </header>
-<main class="doc reveal in"><h1>Not here.</h1><p>That page does not exist. <a href="index.html">Back to NoNor</a>.</p></main>
+<main class="doc reveal in"><div class="lost"><h1>Not here.</h1><p>That page does not exist. <a href="index.html">Back to NoNor</a>.</p></div><div class="shared"><h1>Someone shared this from NoNor</h1><a class="act" id="open" href="index.html">Open in NoNor</a><p class="lead" style="margin-top:20px">Coming soon to the App Store</p><a class="report" id="report" href="support.html">Report this</a></div></main>
 <footer>
   <a class="mark" href="index.html" aria-label="NoNor"><img src="assets/logo-teal.png?v=fca4ad81" alt=""></a>
   <p><a href="index.html">NoNor</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="health-data.html">Consumer Health Data</a> · <a href="terms.html">Terms</a> ·
