@@ -9,20 +9,23 @@
   background: #fff; color: #000; font-size: 20px; font-weight: 600; text-decoration: none; }
 .act.ghost { background: none; color: var(--ink); border: 1px solid rgba(255, 255, 255, .4); }
 .report { display: inline-flex; align-items: center; min-height: 48px; margin-top: 36px; padding: 0 20px; color: var(--ink); opacity: .8; font-size: 18px; }
-</style>
+html:not(.is-en) .in-en { display: none; } html:not(.is-pt-PT) .in-pt-PT { display: none; } </style>
 <script>
 (function () {
+  var words = {"en": {"home": "/", "subject": "Report something shared with NoNor", "wrong": "What is wrong with it, and why:", "name": "My name:", "true": "What I write here is accurate and complete to the best of my knowledge.", "link": "Link:"}, "pt-PT": {"home": "/pt", "subject": "Denunciar algo partilhado através do NoNor", "wrong": "O que está errado, e porquê:", "name": "O meu nome:", "true": "O que escrevo aqui é exato e completo, tanto quanto sei.", "link": "Ligação:"}}, lang = "en";
+  try { lang = {"Europe/Lisbon": "pt-PT", "Atlantic/Madeira": "pt-PT", "Atlantic/Azores": "pt-PT", "Portugal": "pt-PT"}[Intl.DateTimeFormat().resolvedOptions().timeZone] || "en"; } catch (e) {}
+  document.documentElement.className += " is-" + lang;
+  var w = words[lang];
   var m = /^\/r\/([\w-]*)\/?$/.exec(location.pathname);
   if (!m) return;
   var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  if (!apple) { location.replace("/"); return; }
+  if (!apple) { location.replace("" || w.home); return; }
   document.documentElement.className += " r";
   var key = /^#[\w.+=-]+$/.test(location.hash) ? location.hash : "";
-  var report = "Link: https://nonorpro.com/r/" + m[1] + key + "\r\n\r\nWhat is wrong with it, and why:\r\n\r\n\r\nMy name:\r\n\r\n\r\n" +
-    "What I write here is accurate and complete to the best of my knowledge.";
+  var gap = "\r\n\r\n", report = w.link + " https://nonorpro.com/r/" + m[1] + key + gap + w.wrong + gap + "\r\n" + w.name + gap + "\r\n" + w["true"];
   addEventListener("DOMContentLoaded", function () {
-    document.getElementById("open").href = "nonorpro://r/" + m[1] + key;
-    document.getElementById("report").href = "mailto:support@nonorpro.com?subject=" + encodeURIComponent("Report something shared with NoNor") + "&body=" + encodeURIComponent(report);
+    document.querySelectorAll(".open").forEach(function (a) { a.href = "nonorpro://r/" + m[1] + key; });
+    document.querySelectorAll(".report").forEach(function (a) { a.href = "mailto:support@nonorpro.com?subject=" + encodeURIComponent(w.subject) + "&body=" + encodeURIComponent(report); });
   });
 })();
 </script>
@@ -42,25 +45,42 @@
 <meta name="color-scheme" content="dark">
 <meta name="tdm-reservation" content="1">
 <meta name="robots" content="noimageindex, noai, noimageai">
-<link rel="stylesheet" href="style.css?v=0e6a7310">
+<link rel="stylesheet" href="style.css?v=1c8d4b1b">
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
-<header class="bar">
+<div class="in-en" lang="en"><header class="bar">
   <a class="brand" href="index.html"><img src="assets/logo-teal.png?v=8f9fa05a" alt=""><span>NoNor</span></a>
   <nav>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="support.html">Support</a>
+    
   </nav>
 </header>
-<main class="doc reveal in"><div class="lost"><h1>Not here.</h1><p>That page does not exist. <a href="index.html">Back to NoNor</a>.</p></div><div class="shared"><h1>Someone shared this from NoNor</h1><a class="act" id="open" href="index.html">Open in NoNor</a><p class="lead" style="margin-top:20px">Coming soon to the App Store</p><a class="report" id="report" href="support.html">Report this</a></div></main>
+<main class="doc reveal in"><div class="lost"><h1>Not here.</h1><p>That page does not exist. <a href="index.html">Back to NoNor</a>.</p></div><div class="shared"><h1>Someone shared this from NoNor</h1><a class="act open" href="index.html">Open in NoNor</a><p class="lead" style="margin-top:20px">Coming soon to the App Store</p><a class="report" href="support.html">Report this</a></div></main>
 <footer>
   <a class="mark" href="index.html" aria-label="NoNor"><img src="assets/logo-teal.png?v=8f9fa05a" alt=""></a>
   <p><a href="index.html">NoNor</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="health-data.html">Consumer Health Data</a> · <a href="terms.html">Terms</a> ·
      <a href="mailto:support@nonorpro.com">support@nonorpro.com</a></p>
   <p class="fine">NoNor is published by NoNor Pro. NoNor is not a medical device and does not give medical advice.<br>Apple, iPhone, iPad and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries. Route data © OpenStreetMap contributors.</p>
-</footer>
+</footer></div>
+<div class="in-pt-PT" lang="pt-PT"><header class="bar">
+  <a class="brand" href="pt.html"><img src="assets/logo-teal.png?v=8f9fa05a" alt=""><span>NoNor</span></a>
+  <nav>
+    <a href="privacy-pt.html">Privacidade</a>
+    <a href="terms-pt.html">Termos</a>
+    <a href="support-pt.html">Apoio</a>
+    
+  </nav>
+</header>
+<main class="doc reveal in"><div class="lost"><h1>Aqui não há nada.</h1><p>Essa página não existe. <a href="pt.html">Voltar ao NoNor</a>.</p></div><div class="shared"><h1>Alguém partilhou isto através do NoNor</h1><a class="act open" href="pt.html">Abrir no NoNor</a><p class="lead" style="margin-top:20px">Em breve na App Store</p><a class="report" href="support-pt.html">Denunciar</a></div></main>
+<footer>
+  <a class="mark" href="pt.html" aria-label="NoNor"><img src="assets/logo-teal.png?v=8f9fa05a" alt=""></a>
+  <p><a href="pt.html">NoNor</a> · <a href="support-pt.html">Apoio</a> · <a href="privacy-pt.html">Privacidade</a> · <a href="health-data.html">Dados de saúde do consumidor (em inglês)</a> · <a href="terms-pt.html">Termos</a> ·
+     <a href="mailto:support@nonorpro.com">support@nonorpro.com</a></p>
+  <p class="fine">O NoNor é publicado pela NoNor Pro. O NoNor não é um dispositivo médico e não dá aconselhamento médico.<br>Apple, iPhone, iPad e Apple Watch são marcas comerciais da Apple Inc., registadas nos EUA e noutros países. Dados dos percursos © contribuidores do OpenStreetMap.</p>
+</footer></div>
 <script>
   const bar = document.querySelector('.bar');
   addEventListener('scroll', () => bar.classList.toggle('stuck', scrollY > 8), { passive: true });

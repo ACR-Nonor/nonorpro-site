@@ -91,8 +91,19 @@ p { margin: 0; }
 }
 .bar nav a:hover, .bar nav a.on { color: var(--ink); background: rgba(255, 255, 255, .07); }
 .home .bar { padding-inline: max(20px, calc((100vw - 1280px) / 2)); } @media (min-width: 768px) { .home .bar { padding-inline: max(40px, calc((100vw - 1280px) / 2)); } .home .faq .wrap { max-width: 1360px; } }
-.home .bar nav a:last-child { margin-right: -14px; }
-@media (max-width: 599px) { .bar nav a:not(:last-child) { display: none; } }   /* Privacy and Terms stay in the footer */
+.home .bar nav > a:last-child { margin-right: -14px; }
+@media (max-width: 599px) { .bar nav > a:not(:last-of-type) { display: none; } }   /* Privacy and Terms stay in the footer */
+/* the languages: a globe that opens a card with their own names */
+.langs { position: relative; }
+.langs summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; list-style: none; color: var(--dim); }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary:hover, .langs[open] summary { color: var(--ink); background: rgba(255, 255, 255, .07); }
+.langs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.langs div { position: absolute; right: 0; top: 52px; min-width: 210px; padding: 8px; border-radius: 20px; background: rgba(22, 33, 29, .97); border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); }
+.bar nav .langs a { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 13px; font-size: 18px; color: var(--ink); text-shadow: none; margin: 0; }
+.langs .flag { font-size: 1.3em; margin-right: 12px; }
+.langs a.on::after { content: "✓"; margin-left: auto; padding-left: 16px; color: var(--teal); }
+.home .langs summary { color: #fff; margin-right: -10px; } .home .bar:not(.stuck) .langs svg { filter: drop-shadow(0 1px 6px rgba(7, 10, 9, .75)); }
 
 .soon {
   display: inline-flex; align-items: baseline; margin-top: 32px;
@@ -319,3 +330,9 @@ footer .fine { font-size: 15px; opacity: .85; max-width: 760px; margin: 16px aut
 .pro b { color: var(--teal); font-weight: 600; }
 .pro .ic { flex: none; width: 40px; height: 40px; }
 .pro .ic svg { width: 20px; height: 20px; }
+
+/* longer words than the English: the headline keeps its two lines on a phone (12-28) */
+.hero .more { text-wrap: balance; }
+@media (max-width: 599px) { .hero h1:lang(pt) { font-size: min(44px, 9.6vw); } }
+@media (max-width: 359px) { .hero h1:lang(pt) { font-size: 8.9vw; } .film .full { padding-inline: 12px; } }
+.film .full span { white-space: nowrap; }

@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+(function () {
+  var to; try { to = {"Europe/Lisbon": "pt.html", "Atlantic/Madeira": "pt.html", "Atlantic/Azores": "pt.html", "Portugal": "pt.html"}[Intl.DateTimeFormat().resolvedOptions().timeZone]; } catch (e) {}
+  if (!to || document.referrer.indexOf(location.origin + "/") === 0) return;
+  location.replace((location.hostname === "nonorpro.com" ? to.replace(".html", "") : to) + location.search + location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoNor — plan in depth, live it relaxed</title>
 <meta name="description" content="NoNor plans the week&#x27;s meals, workouts and shopping in depth, for you and everyone you cook for. Then you just live it, one thing at a time, and track as much as you like. For iPhone, iPad and Apple Watch.">
@@ -11,6 +18,9 @@
 <link rel="icon" href="assets/favicon-32.png?v=f9df2a14" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=30be735e">
 <link rel="canonical" href="https://nonorpro.com/">
+<link rel="alternate" hreflang="en" href="https://nonorpro.com/">
+<link rel="alternate" hreflang="pt-PT" href="https://nonorpro.com/pt">
+<link rel="alternate" hreflang="x-default" href="https://nonorpro.com/">
 <meta property="og:image" content="https://nonorpro.com/assets/og.jpg?v=d9d9a152">
 <meta property="og:url" content="https://nonorpro.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +28,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="tdm-reservation" content="1">
 <meta name="robots" content="noimageindex, noai, noimageai">
-<link rel="stylesheet" href="style.css?v=0e6a7310">
+<link rel="stylesheet" href="style.css?v=1c8d4b1b">
 <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body class="home">
@@ -28,6 +38,7 @@
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="support.html">Support</a>
+    <details class="langs"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.500 3.900 5.500 3.900 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9S9.400 5.500 12 3z"/></svg></summary><div><a href="index.html" hreflang="en" lang="en" class="on" aria-current="true"><span class="flag" aria-hidden="true">🇺🇸</span>English</a><a href="pt.html" hreflang="pt-PT" lang="pt-PT"><span class="flag" aria-hidden="true">🇵🇹</span>Português</a></div></details>
   </nav>
 </header>
 
@@ -70,7 +81,7 @@
   <p class="soon"><i aria-hidden="true"></i><span>Coming soon to the App Store</span></p>
 </div></section>
 </main>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NoNor","operatingSystem":"iOS, iPadOS, watchOS","applicationCategory":"HealthApplication","description":"NoNor plans the week's meals, workouts and shopping in depth, for you and everyone you cook for. Then you just live it, one thing at a time, and track as much as you like. For iPhone, iPad and Apple Watch.","url":"https://nonorpro.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NoNor","operatingSystem":"iOS, iPadOS, watchOS","applicationCategory":"HealthApplication","description":"NoNor plans the week's meals, workouts and shopping in depth, for you and everyone you cook for. Then you just live it, one thing at a time, and track as much as you like. For iPhone, iPad and Apple Watch.","inLanguage":"en","url":"https://nonorpro.com/"}</script>
 <footer>
   <a class="mark" href="index.html" aria-label="NoNor"><img src="assets/logo-teal.png?v=8f9fa05a" alt=""></a>
   <p><a href="index.html">NoNor</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="health-data.html">Consumer Health Data</a> · <a href="terms.html">Terms</a> ·
@@ -83,6 +94,8 @@
   const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px 12% 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   setTimeout(() => document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }), 60);
+  document.addEventListener('click', (e) => document.querySelectorAll('.langs[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.langs[open]').forEach(d => { d.open = false; }); });
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData), small = matchMedia('(max-width: 767px)').matches;
   const load = (v) => { if (!v.src) v.src = small ? v.dataset.square : v.dataset.wide; };
@@ -91,10 +104,10 @@
   if (film) {
     const v = film.querySelector('.here'), big = film.querySelector('.big'), play = film.querySelector('.play'), sound = film.querySelector('.sound');
     let mine = false, full = false;                          // mine: the visitor pressed pause
-    v.addEventListener('playing', () => { film.classList.add('on'); film.classList.remove('off'); play.setAttribute('aria-label', 'Pause the film'); });
-    v.addEventListener('pause', () => { film.classList.add('off'); play.setAttribute('aria-label', 'Play the film'); });
+    v.addEventListener('playing', () => { film.classList.add('on'); film.classList.remove('off'); play.setAttribute('aria-label', "Pause the film"); });
+    v.addEventListener('pause', () => { film.classList.add('off'); play.setAttribute('aria-label', "Play the film"); });
     play.addEventListener('click', () => { mine = !v.paused; v.paused ? go(v) : v.pause(); });
-    sound.addEventListener('click', () => { v.muted = !v.muted; film.classList.toggle('loud', !v.muted); sound.setAttribute('aria-label', v.muted ? 'Sound on' : 'Sound off'); if (!v.muted && v.paused) { mine = false; go(v); } });
+    sound.addEventListener('click', () => { v.muted = !v.muted; film.classList.toggle('loud', !v.muted); sound.setAttribute('aria-label', v.muted ? "Sound on" : "Sound off"); if (!v.muted && v.paused) { mine = false; go(v); } });
     // the whole wide film: an iPhone opens a film without `playsinline` in its own full-screen player, other browsers get a full-screen element
     const back = () => { if (!full) return; full = false; big.pause(); big.classList.remove('up'); if (!mine && !calm) go(v); };
     film.querySelector('.full').addEventListener('click', () => {
