@@ -157,7 +157,8 @@
     film.querySelector('.full').addEventListener('click', () => {
       if (!big.src) big.src = v.dataset.wide;
       full = true; v.pause(); big.classList.add('up'); big.currentTime = 0; big.muted = false;
-      const ask = big.requestFullscreen ? big.requestFullscreen() : null; if (ask) ask.catch(() => {});
+      const ask = big.requestFullscreen ? big.requestFullscreen() : null;
+      if (ask) ask.catch(() => { if (big.webkitDisplayingFullscreen) return; back(); location.href = v.dataset.wide; });   // refused: the film alone in the window, never a hidden film with sound
       const p = big.play(); if (p) p.catch(back);
     });
     big.addEventListener('webkitendfullscreen', back); big.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen(); else if (big.webkitDisplayingFullscreen) big.webkitExitFullscreen(); back(); });
