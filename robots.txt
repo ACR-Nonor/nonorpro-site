@@ -225,6 +225,7 @@ User-agent: meta-webindexer
 User-agent: MistralAI-Index
 Disallow: /assets/
 Disallow: /r/
+Disallow: /j/
 Disallow: /.well-known/
 Disallow: /404
 Disallow: /health-data
