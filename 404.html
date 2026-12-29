@@ -12,7 +12,7 @@
 html:not(.is-en) .in-en { display: none; } html:not(.is-pt-PT) .in-pt-PT { display: none; } </style>
 <script>
 (function () {
-  var words = {"en": {"home": "/", "subject": "Report something shared with NoNor", "wrong": "What is wrong with it, and why:", "name": "My name:", "true": "What I write here is accurate and complete to the best of my knowledge.", "link": "Link:"}, "pt-PT": {"home": "/pt", "subject": "Denunciar algo partilhado através do NoNor", "wrong": "O que está errado, e porquê:", "name": "O meu nome:", "true": "O que escrevo aqui é exato e completo, tanto quanto sei.", "link": "Ligação:"}}, lang = "en";
+  var words = {"en": {"home": "/", "subject": "Report something shared with NoNor", "wrong": "What is wrong with it, and why:", "name": "My name:", "true": "What I write here is accurate and complete to the best of my knowledge.", "link": "Link:"}, "pt-PT": {"home": "/pt", "subject": "Denunciar algo partilhado através da NoNor", "wrong": "O que está errado, e porquê:", "name": "O meu nome:", "true": "O que escrevo aqui é exato e completo, tanto quanto sei.", "link": "Ligação:"}}, lang = "en";
   try { lang = {"Europe/Lisbon": "pt-PT", "Atlantic/Madeira": "pt-PT", "Atlantic/Azores": "pt-PT", "Portugal": "pt-PT"}[Intl.DateTimeFormat().resolvedOptions().timeZone] || "en"; } catch (e) {}
   document.documentElement.className += " is-" + lang;
   var w = words[lang];
@@ -74,12 +74,12 @@ html:not(.is-en) .in-en { display: none; } html:not(.is-pt-PT) .in-pt-PT { displ
     
   </nav>
 </header>
-<main class="doc reveal in"><div class="lost"><h1>Aqui não há nada.</h1><p>Essa página não existe. <a href="pt.html">Voltar ao NoNor</a>.</p></div><div class="shared"><h1>Alguém partilhou isto através do NoNor</h1><a class="act open" href="pt.html">Abrir no NoNor</a><p class="lead" style="margin-top:20px">Em breve na App Store</p><a class="report" href="support-pt.html">Denunciar</a></div></main>
+<main class="doc reveal in"><div class="lost"><h1>Aqui não há nada.</h1><p>Essa página não existe. <a href="pt.html">Voltar à NoNor</a>.</p></div><div class="shared"><h1>Alguém partilhou isto através da NoNor</h1><a class="act open" href="pt.html">Abrir na NoNor</a><p class="lead" style="margin-top:20px">Em breve na App Store</p><a class="report" href="support-pt.html">Denunciar</a></div></main>
 <footer>
   <a class="mark" href="pt.html" aria-label="NoNor"><img src="assets/logo-teal.png?v=8f9fa05a" alt=""></a>
   <p><a href="pt.html">NoNor</a> · <a href="support-pt.html">Apoio</a> · <a href="privacy-pt.html">Privacidade</a> · <a href="health-data.html">Dados de saúde do consumidor (em inglês)</a> · <a href="terms-pt.html">Termos</a> ·
      <a href="mailto:support@nonorpro.com">support@nonorpro.com</a></p>
-  <p class="fine">O NoNor é publicado pela NoNor Pro. O NoNor não é um dispositivo médico e não dá aconselhamento médico.<br>Apple, iPhone, iPad e Apple Watch são marcas comerciais da Apple Inc., registadas nos EUA e noutros países. Dados dos percursos © contribuidores do OpenStreetMap.</p>
+  <p class="fine">A NoNor é publicada pela NoNor Pro. A NoNor não é um dispositivo médico e não dá aconselhamento médico.<br>Apple, iPhone, iPad e Apple Watch são marcas comerciais da Apple Inc., registadas nos EUA e noutros países. Dados dos percursos © contribuidores do OpenStreetMap.</p>
 </footer></div>
 <script>
   const bar = document.querySelector('.bar');
