@@ -9,11 +9,11 @@
   background: #fff; color: #000; font-size: 20px; font-weight: 600; text-decoration: none; }
 .act.ghost { background: none; color: var(--ink); border: 1px solid rgba(255, 255, 255, .4); }
 .report { display: inline-flex; align-items: center; min-height: 48px; margin-top: 36px; padding: 0 20px; color: var(--ink); opacity: .8; font-size: 18px; }
-html:not(.is-en) .in-en { display: none; } html:not(.is-pt-PT) .in-pt-PT { display: none; } </style>
+html:not(.is-en) .in-en { display: none; } html:not(.is-pt-PT) .in-pt-PT { display: none; } html:not(.is-es-ES) .in-es-ES { display: none; } </style>
 <script>
 (function () {
-  var words = {"en": {"home": "/", "subject": "Report something shared with NoNor", "wrong": "What is wrong with it, and why:", "name": "My name:", "true": "What I write here is accurate and complete to the best of my knowledge.", "link": "Link:"}, "pt-PT": {"home": "/pt", "subject": "Denunciar algo partilhado através da NoNor", "wrong": "O que está errado, e porquê:", "name": "O meu nome:", "true": "O que escrevo aqui é exato e completo, tanto quanto sei.", "link": "Ligação:"}}, lang = "en";
-  try { lang = {"Europe/Lisbon": "pt-PT", "Atlantic/Madeira": "pt-PT", "Atlantic/Azores": "pt-PT", "Portugal": "pt-PT"}[Intl.DateTimeFormat().resolvedOptions().timeZone] || "en"; } catch (e) {}
+  var words = {"en": {"home": "/", "subject": "Report something shared with NoNor", "wrong": "What is wrong with it, and why:", "name": "My name:", "true": "What I write here is accurate and complete to the best of my knowledge.", "link": "Link:"}, "pt-PT": {"home": "/pt", "subject": "Denunciar algo partilhado através da NoNor", "wrong": "O que está errado, e porquê:", "name": "O meu nome:", "true": "O que escrevo aqui é exato e completo, tanto quanto sei.", "link": "Ligação:"}, "es-ES": {"home": "/es", "subject": "Denunciar algo compartido con NoNor", "wrong": "Qué tiene de malo y por qué:", "name": "Mi nombre:", "true": "Lo que escribo aquí es exacto y completo hasta donde sé.", "link": "Enlace:"}}, lang = "en";
+  try { lang = {"Europe/Lisbon": "pt-PT", "Atlantic/Madeira": "pt-PT", "Atlantic/Azores": "pt-PT", "Portugal": "pt-PT", "Europe/Madrid": "es-ES", "Africa/Ceuta": "es-ES", "Atlantic/Canary": "es-ES"}[Intl.DateTimeFormat().resolvedOptions().timeZone] || "en"; } catch (e) {}
   document.documentElement.className += " is-" + lang;
   var w = words[lang];
   var m = /^\/r\/([\w-]*)\/?$/.exec(location.pathname);
@@ -80,6 +80,22 @@ html:not(.is-en) .in-en { display: none; } html:not(.is-pt-PT) .in-pt-PT { displ
   <p><a href="pt.html">NoNor</a> · <a href="support-pt.html">Apoio</a> · <a href="privacy-pt.html">Privacidade</a> · <a href="health-data.html">Dados de saúde do consumidor (em inglês)</a> · <a href="terms-pt.html">Termos</a> ·
      <a href="mailto:support@nonorpro.com">support@nonorpro.com</a></p>
   <p class="fine">A NoNor é publicada pela NoNor Pro. A NoNor não é um dispositivo médico e não dá aconselhamento médico.<br>Apple, iPhone, iPad e Apple Watch são marcas comerciais da Apple Inc., registadas nos EUA e noutros países. Dados dos percursos © contribuidores do OpenStreetMap.</p>
+</footer></div>
+<div class="in-es-ES" lang="es-ES"><header class="bar">
+  <a class="brand" href="es.html"><img src="assets/logo-teal.png?v=8f9fa05a" alt=""><span>NoNor</span></a>
+  <nav>
+    <a href="privacy-es.html">Privacidad</a>
+    <a href="terms-es.html">Condiciones</a>
+    <a href="support-es.html">Ayuda</a>
+    
+  </nav>
+</header>
+<main class="doc reveal in"><div class="lost"><h1>Aquí no hay nada.</h1><p>Esa página no existe. <a href="es.html">Volver a NoNor</a>.</p></div><div class="shared"><h1>Alguien ha compartido esto desde NoNor</h1><a class="act open" href="es.html">Abrir en NoNor</a><p class="lead" style="margin-top:20px">Próximamente en App Store</p><a class="report" href="support-es.html">Denunciar</a></div></main>
+<footer>
+  <a class="mark" href="es.html" aria-label="NoNor"><img src="assets/logo-teal.png?v=8f9fa05a" alt=""></a>
+  <p><a href="es.html">NoNor</a> · <a href="support-es.html">Ayuda</a> · <a href="privacy-es.html">Privacidad</a> · <a href="health-data.html">Datos de salud del consumidor (en inglés)</a> · <a href="terms-es.html">Condiciones</a> ·
+     <a href="mailto:support@nonorpro.com">support@nonorpro.com</a></p>
+  <p class="fine">NoNor es una app de NoNor Pro. NoNor no es un producto sanitario ni da consejos médicos.<br>Apple, iPhone, iPad y Apple Watch son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países. Datos de las rutas © colaboradores de OpenStreetMap.</p>
 </footer></div>
 <script>
   const bar = document.querySelector('.bar');

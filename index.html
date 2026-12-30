@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 (function () {
-  var to; try { to = {"Europe/Lisbon": "pt.html", "Atlantic/Madeira": "pt.html", "Atlantic/Azores": "pt.html", "Portugal": "pt.html"}[Intl.DateTimeFormat().resolvedOptions().timeZone]; } catch (e) {}
+  var to; try { to = {"Europe/Lisbon": "pt.html", "Atlantic/Madeira": "pt.html", "Atlantic/Azores": "pt.html", "Portugal": "pt.html", "Europe/Madrid": "es.html", "Africa/Ceuta": "es.html", "Atlantic/Canary": "es.html"}[Intl.DateTimeFormat().resolvedOptions().timeZone]; } catch (e) {}
   if (!to || document.referrer.indexOf(location.origin + "/") === 0) return;
   location.replace((location.hostname === "nonorpro.com" ? to.replace(".html", "") : to) + location.search + location.hash);
 })();
@@ -20,6 +20,7 @@
 <link rel="canonical" href="https://nonorpro.com/">
 <link rel="alternate" hreflang="en" href="https://nonorpro.com/">
 <link rel="alternate" hreflang="pt-PT" href="https://nonorpro.com/pt">
+<link rel="alternate" hreflang="es-ES" href="https://nonorpro.com/es">
 <link rel="alternate" hreflang="x-default" href="https://nonorpro.com/">
 <meta property="og:image" content="https://nonorpro.com/assets/og.jpg?v=d9d9a152">
 <meta property="og:url" content="https://nonorpro.com/">
@@ -38,7 +39,7 @@
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="support.html">Support</a>
-    <details class="langs"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.500 3.900 5.500 3.900 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9S9.400 5.500 12 3z"/></svg></summary><div><a href="index.html" hreflang="en" lang="en" class="on" aria-current="true"><span class="flag" aria-hidden="true">🇺🇸</span>English</a><a href="pt.html" hreflang="pt-PT" lang="pt-PT"><span class="flag" aria-hidden="true">🇵🇹</span>Português</a></div></details>
+    <details class="langs"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.500 3.900 5.500 3.900 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9S9.400 5.500 12 3z"/></svg></summary><div><a href="index.html" hreflang="en" lang="en" class="on" aria-current="true"><span class="flag" aria-hidden="true">🇺🇸</span>English</a><a href="pt.html" hreflang="pt-PT" lang="pt-PT"><span class="flag" aria-hidden="true">🇵🇹</span>Português</a><a href="es.html" hreflang="es-ES" lang="es-ES"><span class="flag" aria-hidden="true">🇪🇸</span>Español</a></div></details>
   </nav>
 </header>
 

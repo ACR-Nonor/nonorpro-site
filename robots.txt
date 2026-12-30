@@ -230,12 +230,15 @@ Disallow: /.well-known/
 Disallow: /404
 Disallow: /health-data
 Disallow: /privacy
+Disallow: /privacy-es
 Disallow: /privacy-fr
 Disallow: /privacy-pt
 Disallow: /privacy-sv
 Disallow: /support
+Disallow: /support-es
 Disallow: /support-pt
 Disallow: /terms
+Disallow: /terms-es
 Disallow: /terms-fr
 Disallow: /terms-pt
 Disallow: /terms-sv
