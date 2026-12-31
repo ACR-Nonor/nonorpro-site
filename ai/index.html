@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6f76SPFc9/SYGTS54Wgl/nrSZw7bz20/fqz0RlUOMfE='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'self'; form-action 'none'">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>NoNor&#x27;s AI, for your Apple family</title>
+<meta property="og:title" content="NoNor&#x27;s AI, for your Apple family">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoNor">
+<meta property="og:image" content="https://nonorpro.com/assets/ai.jpg?v=53200faf">
+<meta property="og:image:width" content="1480">
+<meta property="og:image:height" content="784">
+<meta property="og:url" content="https://nonorpro.com/ai/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, noimageindex, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="theme-color" content="#0b1714">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon-32.png?v=f9df2a14" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=30be735e">
+<style>
+* { box-sizing: border-box; margin: 0; }
+html { background: #0b1714; -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; color: #fff; font: 17px/22px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.photo { display: block; width: 100%; height: max(170px, min(52.97vw, 62vh)); object-fit: cover; object-position: 82% 45%; -webkit-mask: linear-gradient(transparent, #000 12%, #000 66%, transparent); mask: linear-gradient(transparent, #000 12%, #000 66%, transparent); }
+.plate { position: relative; width: 84px; height: 84px; margin: -31px auto 0; border-radius: 50%; display: grid; place-items: center; color: #0d1211; background: linear-gradient(135deg, rgba(255, 255, 255, .28), transparent 50%, rgba(0, 0, 0, .16)), #C98B5B; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 10px 34px rgba(0, 0, 0, .5); }
+.plate::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(13, 18, 17, .28); }
+.plate svg { width: 40px; height: 40px; }
+main { flex: 1; width: 100%; max-width: 440px; margin: 0 auto; padding: 16px 24px 0; text-align: center; }
+h1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: .38px; text-wrap: balance; overflow-wrap: anywhere; }
+.lead { margin-top: 10px; color: rgba(255, 255, 255, .88); text-wrap: balance; }
+.do { display: none; margin-top: 48px; } .invite .do.on-apple, .elsewhere .do.on-others, .none .do.on-none { display: block; }
+.go, .glass { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 20px; border-radius: 26px; font-weight: 600; text-decoration: none; }
+.go { background: #2ed9a8; color: #04130e; } .glass { margin-top: 12px; color: #fff; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.soon { margin-bottom: 20px; font-weight: 600; } .note { margin-top: 16px; font-size: 15px; line-height: 20px; color: rgba(255, 255, 255, .88); text-wrap: balance; }
+.plate { background: #1a1a20; color: #2ed9a8; box-shadow: 0 0 0 2px #a89fe0, 0 0 26px rgba(124, 108, 235, .6), 0 10px 34px rgba(0, 0, 0, .5); } .plate::before { content: none; }
+.how { margin-top: 14px; } .invite .asked-only, .asked .code-only, .elsewhere .how, .none .lead, .none .how { display: none; }
+.asked .do.on-asked { display: block; } button.go { width: 100%; border: 0; font: inherit; font-weight: 600; cursor: pointer; } .tight { margin: 12px 0 24px; }
+footer { display: flex; justify-content: center; gap: 8px; padding: 28px 24px calc(16px + env(safe-area-inset-bottom)); }
+footer a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; color: rgba(255, 255, 255, .72); text-decoration: none; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>
+<script>(function () {
+  var after = location.hash.slice(1), c = document.documentElement.classList, code = after.match(/^[\w-]{22}(?![\w-])/), word = /^(ask|ai|more-ai|payment)$/.test(after);
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  c.add(!code && !word ? "none" : !apple ? "elsewhere" : code ? "invite" : "asked");
+  if (c.contains("none")) return;
+  addEventListener("DOMContentLoaded", function () {
+    var one = code ? code[0] : after;
+    document.querySelectorAll(".open").forEach(function (a) { a.href = "nonorpro://ai/#" + one; });
+    var copy = document.querySelector(".copy");
+    copy.addEventListener("click", function () {
+      navigator.clipboard.writeText("https://nonorpro.com/ai/#" + one).then(function () { if (copy.dataset.done) copy.textContent = copy.dataset.done; });
+    });
+  });
+})();</script>
+</head>
+<body>
+<img class="photo" src="assets/ai.jpg?v=53200faf" width="1480" height="784" alt="">
+<div class="plate" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -7 114 125" width="114" height="125"> <g fill="none" stroke="currentColor" stroke-width="9.45" stroke-linecap="round" stroke-linejoin="round"> <path d="M 4.7 106 L 4.7 18 Q 4.7 11 11.2 15.4 L 55.5 74"/> <path d="M 26 57.5 L 53.7 99 Q 62.6 110.5 71.4 99 L 71.4 30"/> <path d="M 71.4 30 C 71.4 12.5 83.5 1.5 100 1.5 C 100 19 88 30 71.4 30 Z"/> </g> </svg> </div>
+<main>
+<h1>NoNor's AI, for your Apple family</h1>
+<p class="lead">Someone in your Apple family sent you this link.</p>
+<p class="lead how code-only">Install NoNor, then open it. It asks you to turn on the AI.</p>
+<p class="lead how asked-only">Install NoNor, then open this link again.</p>
+<div class="do on-apple"><p class="soon">Coming soon to the App Store</p><button class="go copy" type="button" data-done="Copied">Copy your link</button><p class="note tight">Paste it in NoNor the first time you open it.</p><a class="glass open" href="nonorpro://ai/">I have it, open the link</a></div>
+<div class="do on-asked"><p class="soon">Coming soon to the App Store</p><a class="glass open" href="nonorpro://ai/">I have it, open the link</a></div>
+<p class="do on-others">Open this link on your iPhone or iPad.</p>
+<p class="do on-none">This link is not complete. Ask for a new one.</p>
+<noscript><p style="margin-top:48px">Open this link on your iPhone or iPad.</p></noscript>
+</main>
+<footer><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></footer>
+</body>
+</html>

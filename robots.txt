@@ -226,6 +226,7 @@ User-agent: MistralAI-Index
 Disallow: /assets/
 Disallow: /r/
 Disallow: /j/
+Disallow: /ai/
 Disallow: /.well-known/
 Disallow: /404
 Disallow: /health-data
